@@ -92,7 +92,7 @@ class Device:
 
     @property
     def firmware_date(self) -> str:
-        """return the firmware date"""
+        """Return the firmware date"""
         return self._firmware_date
 
     @property
@@ -100,21 +100,27 @@ class Device:
         return self._unit_type
 
     def is_initialized(self):
-        """Returns True if the device has initilized.
+        """Returns True if the device has initialized.
 
-        The device is initialize once the get initial get firmware packet has been received.
-        This packet is send when the device is added to the client
+        The device is initialize once it received has any response packed.
         """
-        return self.firmware_version is not None
+        return (
+            self.firmware_version is not None
+            or self._mode != None
+            or self._speed != None
+            or self._fan1rpm != None
+        )
 
     @deprecated("Use DukaClient.wait_for_initialize_async")
-    def wait_for_initialize(self):
-        timeout = time.time() + 2
-        while self.firmware_version is None and time.time() < timeout:
+    def wait_for_initialize(self, timeout_in_sec: int = 2) -> bool:
+        timeout = time.time() + timeout_in_sec
+        while not self.is_initialized() and time.time() < timeout:
             time.sleep(0.1)
+        return self.is_initialized()
 
-    @deprecated("Use DukaClient.wait_for_initialize_async")
-    async def wait_for_initialize_async(self):
-        timeout = time.time() + 2
-        while self.firmware_version is None and time.time() < timeout:
+    async def wait_for_initialize_async(self, timeout_in_sec: int = 2) -> bool:
+        """Wait for the device to be initialized."""
+        timeout = time.time() + timeout_in_sec
+        while not self.is_initialized() and time.time() < timeout:
             await asyncio.sleep(0.1)
+        return self.is_initialized()
