@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dukaonesdk"
-version = "1.0.8"
+version = "1.0.9"
 description = "Duka One ventilation SDK"
 readme = "readme.md"
 authors = [
