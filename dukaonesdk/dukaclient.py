@@ -169,7 +169,7 @@ class DukaClient:
     def validate_device(
         self, device_id: str, password: str = "", ip_address: str = "<broadcast>"
     ) -> Device:
-        """Validate if a device exist and repsonds.
+        """Validate if a device exist and responds.
         Returns None if the device does not exist
         Returns the Device object if it exist.
         This should be called before a device is added.
@@ -201,7 +201,7 @@ class DukaClient:
 
     def __update_device_status(self, device: Device):
         """Update the device status from the DukaClient
-        You should not call this youself
+        You should not call this yourself
         """
         packet = DukaPacket()
         packet.initialize_status_cmd(device)
@@ -215,7 +215,7 @@ class DukaClient:
 
     def __send_data(self, device: Device, data):
         """Send a data packet to a device.
-        Protect it with a mutex to prevent multiple threads doint it at the
+        Protect it with a mutex to prevent multiple threads doing it at the
         same time"""
         self.__wait_for_socket()
         with DukaClient._mutex:
@@ -285,10 +285,10 @@ class DukaClient:
             try:
                 self.__update_all_device_status()
             except OSError:
-                # recreate soket on error
+                # recreate socket on error
                 self.__close_socket()
         except OSError:
-            # recreate soket on error
+            # recreate socket on error
             self.__close_socket()
         return (None, None)
 
